@@ -14,7 +14,6 @@ import sys          # Libreria para usar herramienas del sistema
 def main(page: ft.Page):
 
     # CONFIGURACIÓN DE LA VENTANA PRINCIPAL
-    # ***********************************************
     page.title = "CRUD Usuarios"          # Se le asign aun titulo
     page.bgcolor = ft.Colors.BLUE_50      # Fondo de la app: Azul muy claro y limpio
     
@@ -23,7 +22,7 @@ def main(page: ft.Page):
     page.vertical_alignment = ft.MainAxisAlignment.CENTER
 
     # BASE DE DATOS
-    # ***********************************************
+
     conn = sqlite3.connect("datos.db")
     cursor = conn.cursor()
 
@@ -40,7 +39,7 @@ def main(page: ft.Page):
 
  
     # CAJAS DE TEXTO (Formulario con texto y etiquetas en NEGRO)
-    # ***********************************************
+
     id_usuario = ft.TextField(label="ID", width=250, read_only=True, label_style=ft.TextStyle(color=ft.Colors.BLACK), text_style=ft.TextStyle(color=ft.Colors.BLACK))
     nombre = ft.TextField(label="Nombre", autofocus=True, width=250, label_style=ft.TextStyle(color=ft.Colors.BLACK), text_style=ft.TextStyle(color=ft.Colors.BLACK))
     correo = ft.TextField(label="Correo", width=250, label_style=ft.TextStyle(color=ft.Colors.BLACK), text_style=ft.TextStyle(color=ft.Colors.BLACK))
@@ -57,13 +56,11 @@ def main(page: ft.Page):
         bgcolor=ft.Colors.WHITE,
         border_radius=10,
         padding=5,
-        border=ft.border.all(1, ft.Colors.BLUE_200) # Borde azul bajito
+        border=ft.border.all(1, ft.Colors.BLUE_200) 
     )
 
     # FUNCIONES
-    # ***********************************************
-    
-    # Limpiar campos
+    # Limpia campos
     def limpiar(e):
         id_usuario.value = ""
         nombre.value = ""
@@ -71,7 +68,6 @@ def main(page: ft.Page):
         edad.value = ""
         resultado.value = ""
         page.update()
-
     # consulta datos
     def consultar(e): 
         lista_datos.content.controls.clear()
@@ -87,10 +83,9 @@ def main(page: ft.Page):
                 edad.value = str(ed)
 
                 resultado.value = f"Seleccionado ID: {id_}"
-                resultado.color = ft.Colors.BLACK # Texto de ID seleccionado en negro
+                resultado.color = ft.Colors.BLACK # Texto de ID seleccionado
                 page.update()
 
-            # Los registros cargados en la lista también aparecen con letras en negro
             lista_datos.content.controls.append(
                 ft.ListTile(
                     title=ft.Text(f"{nom} ({ed})", color=ft.Colors.BLACK, weight="bold"),
@@ -159,8 +154,8 @@ def main(page: ft.Page):
         sys.exit()
 
    
-    # BOTONES (PALETA AZUL CORREGIDA - PALABRAS EN NEGRO 100% VISIBLES)
-    # *************************************************************
+    # BOTONES
+
     btn_guardar = ft.ElevatedButton("Guardar", on_click=guardar, width=100, bgcolor=ft.Colors.BLUE_200, color=ft.Colors.BLACK)
     btn_consultar = ft.ElevatedButton("Consultar", on_click=consultar, width=110, bgcolor=ft.Colors.BLUE_100, color=ft.Colors.BLACK)
     btn_actualizar = ft.ElevatedButton("Actualizar", on_click=actualizar, width=115, bgcolor=ft.Colors.BLUE_300, color=ft.Colors.BLACK)
@@ -181,12 +176,11 @@ def main(page: ft.Page):
 
 
     # INTERFAZ PRINCIPAL
-    # ***********************************************
     page.add(
         ft.Container(
             content=ft.Column(
                 [
-                    # Título de la app en Negro Puro
+                    # Título de la app
                     ft.Text("CRUD USUARIOS", size=20, weight="bold", color=ft.Colors.BLACK),
                     id_usuario,
                     nombre,
@@ -202,13 +196,12 @@ def main(page: ft.Page):
             ),
             padding=20,
             border_radius=15,
-            bgcolor=ft.Colors.WHITE, # El contenedor de la tarjeta es blanco
+            bgcolor=ft.Colors.WHITE, 
             width=400,
-            shadow=ft.BoxShadow(blur_radius=10, color=ft.Colors.BLUE_100) # Elegante sombra azul
+            shadow=ft.BoxShadow(blur_radius=10, color=ft.Colors.BLUE_100) 
         )
     )
 
     consultar(None)
 
-# Ejecutar la app
 ft.run(main)
